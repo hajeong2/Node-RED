@@ -1,0 +1,993 @@
+[
+    {
+        "id": "bb972158a13ea777",
+        "type": "http in",
+        "z": "a94d11a8b027a5df",
+        "name": "",
+        "url": "/yolo",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 4320,
+        "wires": [
+            [
+                "d67431f5c740ba57"
+            ]
+        ]
+    },
+    {
+        "id": "d67431f5c740ba57",
+        "type": "json",
+        "z": "a94d11a8b027a5df",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 320,
+        "y": 4320,
+        "wires": [
+            [
+                "64f5b25e6e2486d4",
+                "bc5c36833dce68db"
+            ]
+        ]
+    },
+    {
+        "id": "64f5b25e6e2486d4",
+        "type": "debug",
+        "z": "a94d11a8b027a5df",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 430,
+        "y": 4220,
+        "wires": []
+    },
+    {
+        "id": "6f3c38e068e9a7b6",
+        "type": "ui_template",
+        "z": "a94d11a8b027a5df",
+        "group": "e93840b8da4bd000",
+        "name": "사진 업로드",
+        "order": 1,
+        "width": "15",
+        "height": "15",
+        "format": "<style>\n  .crack-counter {\n    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);\n    padding: 12px 20px;\n    border-radius: 12px;\n    margin-bottom: 10px;\n    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n  }\n\n  .counter-label {\n    color: white;\n    font-size: 18px;\n    font-weight: 600;\n    letter-spacing: 0.5px;\n  }\n\n  .counter-value {\n    background: white;\n    color: #dc2626;\n    font-size: 28px;\n    font-weight: 700;\n    padding: 8px 20px;\n    border-radius: 8px;\n    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);\n    min-width: 80px;\n    text-align: center;\n  }\n\n  .timestamp-box {\n    background: #f3f4f6;\n    padding: 8px 16px;\n    border-radius: 8px;\n    margin-bottom: 10px;\n    border-left: 4px solid #dc2626;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);\n  }\n\n  .timestamp-label {\n    color: #6b7280;\n    font-size: 14px;\n    font-weight: 500;\n    margin-bottom: 4px;\n  }\n\n  .timestamp-value {\n    color: #1f2937;\n    font-size: 16px;\n    font-weight: 600;\n    font-family: monospace;\n  }\n</style>\n\n<div style=\"font:25px/1.4 system-ui,Segoe UI; width:100%; height:100%\">\n  <div class=\"crack-counter\">\n    <span class=\"counter-label\">균열 감지 개수</span>\n    <span class=\"counter-value\">{{msg.crack_count}}</span>\n  </div>\n\n  <div class=\"timestamp-box\">\n    <div class=\"timestamp-label\">TIME CODE</div>\n    <div class=\"timestamp-value\">{{msg.timestamp}}</div>\n  </div>\n\n  <div style=\"width:100%; height:calc(100% - 280px); display:flex; align-items:center; justify-content:center\">\n    <img ng-src=\"{{msg.imageUrl}}\"\n         style=\"width:100%; height:100%; object-fit:contain; border:1px solid #ddd; border-radius:8px\" />\n  </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 720,
+        "y": 4280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8cfe00e9c43bf684",
+        "type": "http response",
+        "z": "a94d11a8b027a5df",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 720,
+        "y": 4320,
+        "wires": []
+    },
+    {
+        "id": "616be7d68d0cb9d0",
+        "type": "json",
+        "z": "a94d11a8b027a5df",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 590,
+        "y": 3360,
+        "wires": [
+            [
+                "36110e6403681c81",
+                "e0609c0fbf7b8db3"
+            ]
+        ]
+    },
+    {
+        "id": "e0609c0fbf7b8db3",
+        "type": "debug",
+        "z": "a94d11a8b027a5df",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 3300,
+        "wires": []
+    },
+    {
+        "id": "9f1f0c65c4525d95",
+        "type": "ui_template",
+        "z": "a94d11a8b027a5df",
+        "group": "683398691e2ef563",
+        "name": "로봇 실시간 그리드",
+        "order": 1,
+        "width": "15",
+        "height": 12,
+        "format": "<style>\n  .robot-grid-container {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    flex-direction: column;\n    box-sizing: border-box;\n    background-color: #f0f0f0;\n    padding: 5px;\n    margin: 0;\n    overflow: hidden;\n  }\n\n  #robot-grid-output {\n    white-space: pre;\n    font-family: monospace;\n    overflow: auto;\n    border: 2px solid #333;\n    padding: 5px;\n    margin: 0;\n    flex: 1;\n    width: 100%;\n    height: 100%;\n    box-sizing: border-box;\n    \n    /* 중앙 정렬 */\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    \n    line-height: 1;\n    font-size: 14px;\n    background-color: white;\n  }\n  \n  /* 그리드 텍스트를 감싸는 요소 */\n  #robot-grid-output > div {\n    white-space: pre;\n    text-align: center;\n  }\n\n  #robot-info {\n    background-color: black;\n    color: white;\n    font-weight: bold;\n    padding: 8px;\n    text-align: center;\n    font-size: 14px;\n    margin: 0;\n    flex-shrink: 0;\n    border-radius: 4px;\n    margin-bottom: 5px;\n  }\n\n  .robot-legend {\n    background-color: #e0e0e0;\n    padding: 5px;\n    font-size: 12px;\n    text-align: center;\n    border: 1px solid #ccc;\n    flex-shrink: 0;\n    margin-top: 5px;\n  }\n</style>\n\n<script>\n  function resizeRobotGrid() {\n    const gridOutput = document.getElementById('robot-grid-output');\n    if (!gridOutput) return;\n    \n    const container = document.querySelector('.robot-grid-container');\n    const containerWidth = container.clientWidth - 60;\n    const containerHeight = container.clientHeight - 60;\n    \n    //60x40 그리드 최적화\n    const charWidth = containerWidth / 25;\n    const charHeight = containerHeight / 25;\n    const fontSize = Math.min(charWidth, charHeight) * 1.0;\n    \n    const finalFontSize = Math.max(fontSize, 13);\n    \n    gridOutput.style.fontSize = finalFontSize + 'px';\n    gridOutput.style.lineHeight = finalFontSize + 'px';\n  }\n  \n  setTimeout(resizeRobotGrid, 100);\n  window.addEventListener('resize', resizeRobotGrid);\n  \n  scope.$watch('msg', function() {\n    setTimeout(resizeRobotGrid, 100);\n  });\n</script>\n\n<div id=\"robot-info\">\n  🤖 {{msg.payload.currentPosition}}\n</div>\n\n<div class=\"robot-grid-container\">\n  <div id=\"robot-grid-output\"><div>{{msg.payload.grid}}</div></div>\n</div>\n\n<div class=\"robot-legend\">\n  🔵 로봇 | 🟩 경로 | 🟥 균열 | ⬛ 장애물 | ⬜ 빈 공간\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1350,
+        "y": 3940,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3c2e5a2026c84258",
+        "type": "ui_button",
+        "z": "a94d11a8b027a5df",
+        "name": "🧹 경로 초기화",
+        "group": "683398691e2ef563",
+        "order": 4,
+        "width": "7",
+        "height": 1,
+        "passthru": false,
+        "label": "🧹 경로 초기화",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "black",
+        "className": "",
+        "icon": "",
+        "payload": "clear",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 290,
+        "y": 4080,
+        "wires": [
+            [
+                "033563fb220e4184"
+            ]
+        ]
+    },
+    {
+        "id": "033563fb220e4184",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "경로 초기화",
+        "func": "// 지나간 경로와 장애물/균열 모두 초기화\nflow.set('visitedPath', []);\nflow.set('obstacles', {});\nflow.set('cracks', {});\n\n// 위치는 현재 위치 유지 (경로만 지우기)\nlet currentPos = flow.get('position') || [0, 0];\nflow.set('position', currentPos);\n\nmsg.payload = \"경로와 장애물/균열이 초기화되었습니다.\";\nnode.status({fill:\"blue\", shape:\"dot\", text:\"모든 데이터 초기화됨\"});\n\n// 그리드 업데이트 신호 - 빈 장애물/균열 전달\nlet updateMsg = {\n    topic: \"grid_update\", \n    payload: {\n        type: \"clear_path\",\n        current_position: currentPos,\n        obstacles: {},\n        cracks: {},\n        visited_path: []\n    }\n};\n\nreturn [msg, updateMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 4080,
+        "wires": [
+            [
+                "e3f511fbbc51a6d7"
+            ],
+            [
+                "61778b52256af5d2"
+            ]
+        ]
+    },
+    {
+        "id": "e3f511fbbc51a6d7",
+        "type": "ui_text",
+        "z": "a94d11a8b027a5df",
+        "group": "683398691e2ef563",
+        "order": 2,
+        "width": "8",
+        "height": 1,
+        "name": "경로 상태",
+        "label": "경로 상태 ➡️",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 690,
+        "y": 4080,
+        "wires": []
+    },
+    {
+        "id": "ac402c0b1c98de26",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "경로 계산",
+        "func": "// === 경로 계산 (수정판): 재탐색 완료 시 시뮬레이터에 POST 통보 (2번 출력) ===\ntry {\n    // A* 경로 탐색 (격자 4방향, 장애물 회피)\n    function aStarPath(gridWidth, gridHeight, start, goal, obstacles) {\n        if (!start || !goal || !Array.isArray(start) || !Array.isArray(goal)) return [];\n\n        const blocked = new Set();\n        if (Array.isArray(obstacles)) {\n            for (const o of obstacles) {\n                if (o && Number.isInteger(o.x) && Number.isInteger(o.y))\n                    blocked.add(`${o.x},${o.y}`);\n            }\n        }\n\n        const inRange = (x, y) => x >= 0 && x < gridWidth && y >= 0 && y < gridHeight;\n        const isBlocked = (x, y) => blocked.has(`${x},${y}`);\n        const neighbors = (x, y) => {\n            const cand = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]];\n            return cand.filter(([nx, ny]) => inRange(nx, ny) && !isBlocked(nx, ny));\n        };\n        const H = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);\n\n        let open = [{ pos: start, g: 0, f: H(start, goal), path: [] }];\n        const closed = new Set();\n        let iter = 0, maxIter = 2000;\n\n        while (open.length && iter < maxIter) {\n            iter++;\n            open.sort((a, b) => a.f - b.f);\n            const cur = open.shift();\n            const [cx, cy] = cur.pos;\n\n            if (cx === goal[0] && cy === goal[1]) return [...cur.path, cur.pos];\n\n            const key = `${cx},${cy}`;\n            if (closed.has(key)) continue;\n            closed.add(key);\n\n            for (const [nx, ny] of neighbors(cx, cy)) {\n                const nKey = `${nx},${ny}`;\n                if (closed.has(nKey)) continue;\n                const g = cur.g + 1;\n                open.push({ pos: [nx, ny], g, f: g + H([nx, ny], goal), path: [...cur.path, cur.pos] });\n            }\n        }\n        return [];\n    }\n\n    const GRID_W = 25, GRID_H = 25;\n    const currentPos = flow.get('position') || [0, 0];\n   // 동적 목표 설정: 현재 행의 끝점을 단기 목표로\n    // 디버깅 코드 추가\n    node.warn(`DEBUG: position=${JSON.stringify(flow.get('position'))}, basePos=${JSON.stringify(flow.get('basePos'))}`);\n    node.warn(`DEBUG: pathNeedsRecalc=${flow.get('pathNeedsRecalc')}, pathActive=${flow.get('pathActive')}`);\n\n    const current_row = flow.get('current_row') || 0;\n    const direction = flow.get('direction') || 1;\n    const [currentX, currentY] = currentPos;\n\n    let targetPos;\n\n    // 현재 행에서 진행 방향에 따른 끝점 설정\n    if (direction === 1) {\n        // 오른쪽으로 진행 중 -> 오른쪽 끝이 목표\n        targetPos = [24, currentY];\n    } else {\n        // 왼쪽으로 진행 중 -> 왼쪽 끝이 목표  \n        targetPos = [0, currentY];\n    }\n\n    // 행 끝에 도달한 경우 다음 행으로 이동\n    if ((currentX === 24 && direction === 1) || (currentX === 0 && direction === -1)) {\n        const nextY = Math.min(39, currentY + 1);\n        if (nextY <= 24) {\n            targetPos = [currentX, nextY]; // 아래로 한 칸 이동\n        } else {\n            targetPos = [24, 24]; // 최종 목표점\n        }\n    }\n\n    node.warn(`목표 설정: 현재(${currentX},${currentY}) 방향=${direction} → 목표(${targetPos[0]},${targetPos[1]})`);\n    node.warn(`A* 입력: start=${JSON.stringify(currentPos)}, goal=${JSON.stringify(targetPos)}`);\n    \n    // 장애물/균열 → 통합 차단 목록\n    const obstaclesObj = flow.get('obstacles') || {};\n    const cracksObj = flow.get('cracks') || {};\n    const blockedCells = [...Object.values(obstaclesObj), ...Object.values(cracksObj)];\n\n    let pathActive = !!flow.get('pathActive');\n\n    // ✅ 수정: 재탐색 플래그도 미리 체크\n    const pathNeedsRecalc = !!flow.get('pathNeedsRecalc');\n\n    if (!pathActive && !pathNeedsRecalc) {\n        node.status({ fill: \"grey\", shape: \"ring\", text: \"경로 모드 비활성\" });\n        // 1번 출력으로만 통과 (시각화 갱신용)\n        if (msg.payload && typeof msg.payload === 'object') {\n            msg.payload.cells = flow.get('lastCells') || [];\n        }\n        return [msg, null];\n    }\n\n    let lastTarget = flow.get('pathLastTarget');\n    let path = flow.get('pathCurrentPath') || [];\n    let pathIndex = flow.get('pathCurrentIndex') || 0;\n    // 제거 const pathNeedsRecalc = !!flow.get('pathNeedsRecalc');\n\n    const needRecalc =\n        pathNeedsRecalc ||\n        !Array.isArray(lastTarget) ||\n        lastTarget[0] !== targetPos[0] ||\n        lastTarget[1] !== targetPos[1] ||\n        !Array.isArray(path) || path.length === 0;\n\n    let postMsg = null; // 2번 출력용 (시뮬레이터 POST)\n\n    if (needRecalc) {\n        path = aStarPath(GRID_W, GRID_H, currentPos, targetPos, blockedCells);\n        flow.set('pathCurrentPath', path);\n        flow.set('pathCurrentIndex', 0);\n        flow.set('pathLastTarget', targetPos);\n        flow.set('pathNeedsRecalc', false);\n        node.warn(\"경로 재계산: \" + path.length + \"개 지점\");\n        pathIndex = 0;\n\n        if (path.length > 0) {\n            // ▶ 재탐색 완료 → 시뮬레이터에 통보할 POST 메시지 생성 (2번 출력)\n            const cmdUrl = flow.get('simCommandUrl') || 'http://127.0.0.1:5001/command';\n            postMsg = {\n                url: cmdUrl,\n                method: \"POST\",\n                headers: { \"Content-Type\": \"application/json\" },\n                payload: {\n                    command: \"resume_move\",\n                    path: path,\n                    target: targetPos\n                }\n            };\n        }\n    }\n\n    // 진행 로직: 현재 위치=다음 경로 지점이면 인덱스 증가\n    if (Array.isArray(path) && path.length > 0 && pathIndex < path.length) {\n        let nextPos = path[pathIndex];\n\n        if (Array.isArray(nextPos) &&\n            currentPos[0] === nextPos[0] &&\n            currentPos[1] === nextPos[1]) {\n\n            pathIndex++;\n            flow.set('pathCurrentIndex', pathIndex);\n\n            if (pathIndex < path.length) {\n                nextPos = path[pathIndex];\n                if (Array.isArray(nextPos)) {\n                    flow.set('pathPosition', nextPos);\n                    node.warn(`경로 이동: (${nextPos[0]},${nextPos[1]})`);\n                    node.status({ fill: \"green\", shape: \"dot\", text: `이동: (${nextPos[0]},${nextPos[1]})` });\n                }\n            } else {\n                node.status({ fill: \"blue\", shape: \"dot\", text: \"목표 도달\" });\n                flow.set('pathActive', false);\n                node.warn(\"목표 도달, 경로 모드 비활성화\");\n            }\n        }\n    } else {\n        flow.set('pathActive', false);\n        node.status({ fill: \"red\", shape: \"ring\", text: \"경로 없음\" });\n        node.warn(\"경로 없음, 경로 모드 비활성화\");\n    }\n\n    // 1번 출력(시각화) 페이로드 보강\n    if (msg && typeof msg === 'object') {\n        if (typeof msg.payload !== 'object') msg.payload = {};\n        msg.payload.cells = flow.get('lastCells') || [];\n\n        // ✅ 추가: path, next_step 포함\n        msg.payload.path = path || [];\n        msg.payload.next_step = (path && path.length >= 2) ? path[1] : null;\n        msg.payload.status = \"success\";\n    }\n\n\n    return [msg, postMsg];\n\n} catch (error) {\n    node.error(\"경로 계산 오류: \" + error.message);\n    node.status({ fill: \"red\", shape: \"ring\", text: \"계산 오류\" });\n    flow.set('pathActive', false);\n    return [msg, null];\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 3940,
+        "wires": [
+            [
+                "61778b52256af5d2"
+            ]
+        ]
+    },
+    {
+        "id": "7803a2ef5dc740d5",
+        "type": "ui_text",
+        "z": "a94d11a8b027a5df",
+        "group": "2f7f66c4daa9cee4",
+        "order": 8,
+        "width": 6,
+        "height": 4,
+        "name": "📍 셀 위치",
+        "label": "📍 셀 위치",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 1060,
+        "y": 3880,
+        "wires": []
+    },
+    {
+        "id": "61778b52256af5d2",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "로봇 그리드 시각화",
+        "func": "// === 설정값 ===\nconst GRID_W = 25;\nconst GRID_H = 25;\n\n// 상태 가져오기\nconst robot = flow.get(\"position\") || [0, 0];\nconst visitedPath = flow.get(\"visitedPath\") || [];\n\n// ✅ 장애물/균열 데이터 가져오기 (flow에서 직접)\nconst obstacles = flow.get('obstacles') || {};\nconst cracks = flow.get('cracks') || {};\n\n// 새 프레임용 그리드\nconst grid = Array.from({ length: GRID_H }, () => Array(GRID_W).fill(\"⬜\"));\n\n// 1) 경로 먼저 칠하기\nfor (const [x, y] of visitedPath) {\n  if (x >= 0 && x < GRID_W && y >= 0 && y < GRID_H) {\n    grid[y][x] = \"🟩\";\n  }\n}\n\n// 2) ✅ 장애물 표시 (객체를 순회)\nfor (const key in obstacles) {\n  const { x, y } = obstacles[key];\n  if (x >= 0 && x < GRID_W && y >= 0 && y < GRID_H) {\n    grid[y][x] = \"⬛\";\n  }\n}\n\n// 3) ✅ 균열 표시 (균열이 장애물보다 우선)\nfor (const key in cracks) {\n  const { x, y } = cracks[key];\n  if (x >= 0 && x < GRID_W && y >= 0 && y < GRID_H) {\n    grid[y][x] = \"🟥\";\n  }\n}\n\n// 4) 로봇 위치 최종 덮기 (최우선)\nconst [rx, ry] = robot;\nif (rx >= 0 && rx < GRID_W && ry >= 0 && ry < GRID_H) {\n  grid[ry][rx] = \"🔵\";\n}\n\n// 5) 문자열 변환\nconst gridString = grid.map(row => row.join(\"\")).join(\"\\n\");\n\n// 6) 통계 계산\nconst obstacleCount = Object.keys(obstacles).length;\nconst crackCount = Object.keys(cracks).length;\n\n// 7) 대시보드로 보낼 페이로드\nmsg.payload = {\n  grid: gridString,\n  robot: robot,\n  visitedCount: visitedPath.length,\n  obstacleCount: obstacleCount,\n  crackCount: crackCount,\n  currentPosition: `로봇 위치: (${rx}, ${ry})\\n방문: ${visitedPath.length}개\\n장애물: ${obstacleCount}개\\n균열: ${crackCount}개`,\n  debug: {\n    hasObstacles: Object.keys(obstacles).length > 0,\n    hasCracks: Object.keys(cracks).length > 0,\n    sampleObstacle: Object.keys(obstacles)[0] || \"없음\",\n    sampleCrack: Object.keys(cracks)[0] || \"없음\"\n  }\n};\n\n// 디버깅용 로그\nif (obstacleCount > 0 || crackCount > 0) {\n  node.warn(`🎯 장애물: ${obstacleCount}개, 균열: ${crackCount}개 표시됨`);\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1090,
+        "y": 3940,
+        "wires": [
+            [
+                "9f1f0c65c4525d95"
+            ]
+        ]
+    },
+    {
+        "id": "bd55718cc4d5cf05",
+        "type": "ui_text",
+        "z": "a94d11a8b027a5df",
+        "group": "2f7f66c4daa9cee4",
+        "order": 7,
+        "width": 6,
+        "height": 3,
+        "name": "🛰 현재 좌표",
+        "label": "🛰 현재 좌표",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 1070,
+        "y": 3840,
+        "wires": []
+    },
+    {
+        "id": "4af5cf31e29a6a68",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "좌표 처리",
+        "func": "// ===============================\n// 📍 센서 좌표 처리 노드 (수직 주행: x = 좌우, z = 위아래)\n// ===============================\n\nconst CELL_SIZE_M = 0.2; // 20cm per grid\n\n// 정지 상태일 경우: 경로 재탐색 플래그 설정\nif (msg.payload && msg.payload.stopped === true) {\n    flow.set('pathNeedsRecalc', true);\n    flow.set('pathActive', true);\n    node.warn(\"🛑 정지 상태 감지 - 경로 재탐색 요청됨\");\n\n    return [null, null, {\n        payload: {\n            status: \"stopped\",\n            message: \"정지 상태에서 경로 재탐색 요청됨\",\n            cells: msg.payload.cells || [],\n            baseSet: !!flow.get(\"basePosXY\"),\n            reason: msg.payload.reason || \"unknown\"\n        },\n        res: msg.res,\n        req: msg.req\n    }, null];\n}\n\ntry {\n    let currentPos = msg.payload;\n    if (!currentPos || !currentPos.pos) {\n        node.error(\"입력 데이터 없음 (pos 객체 미존재)\");\n        return [null, null, {\n            payload: { status: \"error\", message: \"입력 데이터 없음\", cells: [] },\n            res: msg.res, req: msg.req\n        }, null];\n    }\n\n    flow.set('currentPos', currentPos);\n\n    let basePosXY = flow.get('basePosXY');\n    let baseSet = !!basePosXY;\n\n    // === 센서 원시값 ===\n    let rawX = Number(currentPos.pos.x) || 0; // 좌우\n    let rawZ = Number(currentPos.pos.z) || 0; // 위아래\n    let cells = currentPos.cells || [];\n\n    // === 기준점 설정 (첫 데이터로) ===\n    if (!baseSet) {\n        basePosXY = { x: rawX, z: rawZ };\n        flow.set('basePosXY', basePosXY);\n        node.warn(`📌 기준점 설정: X=${rawX.toFixed(2)}, Z=${rawZ.toFixed(2)}`);\n        baseSet = true;\n    }\n\n    // === 상대좌표 계산 ===\n    let relX = rawX - basePosXY.x;\n    let relZ = rawZ - basePosXY.z;\n\n    let dx = Math.floor(relX / CELL_SIZE_M);\n    let dy = Math.floor(relZ / CELL_SIZE_M);\n\n    // 범위 클램프\n    dx = Math.max(0, Math.min(59, dx));\n    dy = Math.max(0, Math.min(39, dy));\n\n    // 디버깅 로그\n    node.warn(`📍 좌표 변환: raw=(${rawX.toFixed(2)}, ${rawZ.toFixed(2)}) → grid=(${dx},${dy})`);\n\n    // === 상태 저장 ===\n    flow.set('position', [dx, dy]);\n    let visitedPath = flow.get('visitedPath') || [];\n    if (!visitedPath.length || visitedPath[visitedPath.length - 1][0] !== dx || visitedPath[visitedPath.length - 1][1] !== dy) {\n        visitedPath.push([dx, dy]);\n        flow.set('visitedPath', visitedPath);\n    }\n\n    // === 출력 메시지 ===\n    let coordsMsg = {\n        topic: \"coords\",\n        payload: { x: dx, y: dy, z_cell: 0 }\n    };\n\n    let cellMsg = {\n        topic: \"cell_string\",\n        payload: `X=${rawX.toFixed(2)}m<br>Z=${rawZ.toFixed(2)}m<br>Grid=(${dx},${dy})`\n    };\n\n    let httpResponse = {\n        payload: {\n            status: \"success\",\n            received: currentPos,\n            baseSet: baseSet,\n            debug: { rawX, rawZ, relX, relZ, dx, dy }\n        },\n        res: msg.res,\n        req: msg.req\n    };\n\n    let gridUpdateMsg = {\n        topic: \"grid_update\",\n        payload: {\n            type: \"update\",\n            current_position: { x: dx, y: dy },\n            obstacles: flow.get('obstacles') || {},\n            cracks: flow.get('cracks') || {},\n            visited_path: visitedPath\n        }\n    };\n\n    node.status({ fill: \"green\", shape: \"dot\", text: `(${dx},${dy}) 처리완료` });\n\n    return [coordsMsg, cellMsg, httpResponse, gridUpdateMsg];\n\n} catch (error) {\n    node.error(\"좌표 처리 오류: \" + error.message);\n    node.status({ fill: \"red\", shape: \"ring\", text: \"좌표 처리 오류\" });\n    return [null, null, { payload: { status: \"error\", message: error.message }, res: msg.res, req: msg.req }, null];\n}\n",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 3940,
+        "wires": [
+            [
+                "bd55718cc4d5cf05"
+            ],
+            [
+                "7803a2ef5dc740d5"
+            ],
+            [
+                "ac402c0b1c98de26"
+            ]
+        ]
+    },
+    {
+        "id": "36110e6403681c81",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "센서 데이터 파싱",
+        "func": "// ===============================\n// 📍 센서 데이터 파싱 노드 (ESP32 IMU+LiDAR 통합 버전)\n// ===============================\n\n// 1️⃣ 원본 데이터\nlet data = msg.payload;\n\n// 2️⃣ 안전하게 값 추출 (ESP32가 보내는 형식에 맞춤)\nlet parsed = {\n    // 시간\n    t_ms: data.t_ms ?? null,\n\n    // 자세 (IMU)\n    yaw: data.yaw ?? null,\n\n    // 라이다 거리\n    lidar: data.lidar ?? null,\n\n    // ESC 세기\n    esc: data.esc ?? null,\n\n    // 위치 (엔코더 기반)\n    pos: {\n        x: (data.x !== undefined && !isNaN(data.x)) ? Number(data.x) : null,\n        y: (data.y !== undefined && !isNaN(data.y)) ? Number(data.y) : null\n    },\n\n    // 적외선 감지\n    ir: data.ir ?? null\n};\n\n// 3️⃣ flow context에 저장 (다른 노드에서도 위치 활용 가능)\nflow.set(\"currentPos\", parsed);\n\n// 4️⃣ 출력\nmsg.payload = parsed;\nreturn [msg, msg];\n",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 3360,
+        "wires": [
+            [
+                "3a46d04dafd64274"
+            ],
+            [
+                "407abc1364b5e2af"
+            ]
+        ]
+    },
+    {
+        "id": "3a46d04dafd64274",
+        "type": "ui_template",
+        "z": "a94d11a8b027a5df",
+        "group": "6c94ddf94c6c9cce",
+        "name": "센서 정보 표시",
+        "order": 1,
+        "width": 6,
+        "height": "5",
+        "format": "<h3 style=\"color:#0099ff;\">📡 센서 정보</h3>\n<p><b>위치 X:</b> {{ (msg.payload.pos && msg.payload.pos.x != null) ? msg.payload.pos.x.toFixed(2) : \"N/A\" }}</p>\n<p><b>위치 Y:</b> {{ (msg.payload.pos && msg.payload.pos.y != null) ? msg.payload.pos.y.toFixed(2) : \"N/A\" }}</p>\n<p><b>Yaw:</b> {{ (msg.payload.yaw != null) ? msg.payload.yaw.toFixed(2) : \"N/A\" }}°</p>\n<p><b>LiDAR:</b> {{ (msg.payload.lidar != null) ? msg.payload.lidar : \"N/A\" }} cm</p>\n<p><b>적외선 거리:</b> {{ (msg.payload.ir != null) ? msg.payload.ir : \"N/A\" }}</p>\n<p><b>ESC 세기:</b> {{ (msg.payload.esc != null) ? msg.payload.esc : \"N/A\" }}%</p>\n<p><b>Time Code:</b> {{ (msg.payload.t_ms != null) ? msg.payload.t_ms : \"N/A\" }}</p>\n",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 980,
+        "y": 3260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ab6cec226ae8ae0e",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "초기값 설정",
+        "func": "// 안전한 초기값 설정 (기존 상태 보존)\n\n// pathActive가 설정되지 않은 경우에만 초기화\nif (flow.get('pathActive') === undefined || flow.get('pathActive') === null) {\n    flow.set('pathActive', true);\n    node.warn(\"✅ pathActive 최초 설정: true\");\n} else {\n    // 기존 상태 유지\n    node.warn(\"ℹ️ pathActive 기존 상태 유지: \" + flow.get('pathActive'));\n}\n\n// 다른 초기값들도 기존 값이 없을 때만 설정\nif (flow.get('manualDrivingMode') === undefined) {\n    flow.set('manualDrivingMode', false);\n}\nif (flow.get('pathNeedsRecalc') === undefined) {\n    flow.set('pathNeedsRecalc', false);\n}\nif (flow.get('pathActivationRequest') === undefined) {\n    flow.set('pathActivationRequest', false);\n}\nif (flow.get('pathPosition') === undefined) {\n    flow.set('pathPosition', [0, 0]);\n}\nif (flow.get('pathCurrentPath') === undefined) {\n    flow.set('pathCurrentPath', []);\n}\nif (flow.get('pathCurrentIndex') === undefined) {\n    flow.set('pathCurrentIndex', 0);\n}\nif (flow.get('pathLastTarget') === undefined) {\n    flow.set('pathLastTarget', null);\n}\n\nnode.status({ fill: 'green', shape: 'dot', text: '초기값 안전 설정 완료' });\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 3940,
+        "wires": [
+            [
+                "4af5cf31e29a6a68"
+            ]
+        ]
+    },
+    {
+        "id": "bc5c36833dce68db",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "사진 추출",
+        "func": "// outputs = 2 로 설정 (#1→UI, #2→HTTP 응답)\nlet p = msg.payload;\nif (typeof p === 'string') {\n  try { p = JSON.parse(p); } catch(e) { p = {}; }\n}\nconst b64 = (p.image_b64 || '').replace(/\\s/g, '');  // 개행/공백 제거\nmsg.imageUrl    = 'data:image/jpeg;base64,' + b64;   // ← 접두사 꼭 붙이기\nmsg.crack_count = p.crack_count || 0;\n\n// 디버그/확인용(사이드바/노드 상태에 길이 찍기)\nnode.status({text: `b64len=${b64.length}`});\n\n// 출력1: UI로, 출력2: HTTP 200 응답으로\nconst resp = { payload: { ok: true, crack_count: msg.crack_count } };\nreturn [msg, resp];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 4320,
+        "wires": [
+            [
+                "6f3c38e068e9a7b6"
+            ],
+            [
+                "8cfe00e9c43bf684"
+            ]
+        ]
+    },
+    {
+        "id": "85dc98f278251eb9",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "문자열 정리",
+        "func": "msg.payload = msg.payload.toString().trim();\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 3360,
+        "wires": [
+            [
+                "616be7d68d0cb9d0"
+            ]
+        ]
+    },
+    {
+        "id": "51f7f1248922c2c9",
+        "type": "ui_button",
+        "z": "a94d11a8b027a5df",
+        "name": "",
+        "group": "6c94ddf94c6c9cce",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "⏱️ Time Code 초기화",
+        "tooltip": "\"ESP32의 기준시각을 0으로 리셋합니다.\"",
+        "color": "",
+        "bgcolor": "black",
+        "className": "",
+        "icon": "",
+        "payload": "RESET_TIME",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 840,
+        "y": 3560,
+        "wires": [
+            [
+                "f6937202ee9eb7da"
+            ]
+        ]
+    },
+    {
+        "id": "30acb3e943ce09a6",
+        "type": "ui_button",
+        "z": "a94d11a8b027a5df",
+        "name": "📌 기준점 저장",
+        "group": "2f7f66c4daa9cee4",
+        "order": 10,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "label": "📌 기준점 저장",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "black",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 1060,
+        "y": 4100,
+        "wires": [
+            [
+                "54e4acc9034b8236"
+            ]
+        ]
+    },
+    {
+        "id": "54e4acc9034b8236",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "기준점 설정",
+        "func": "// 🔄 현재 센서 위치 가져오기\nlet currentPos = flow.get(\"currentPos\");\n\n// 최신 데이터 없으면 msg.payload에서 직접 가져오기\nif ((!currentPos || !currentPos.pos) && msg.payload && msg.payload.pos) {\n    currentPos = msg.payload;\n    flow.set(\"currentPos\", currentPos);  // flow에도 저장\n}\n\nif (!currentPos || !currentPos.pos) {\n    node.error(\"현재 위치 데이터 없음 - 기준점 설정 실패\");\n    msg.payload = \"❌ 현재 위치 데이터 없음 - 기준점 설정 실패\";\n    node.status({ fill: \"red\", shape: \"ring\", text: \"기준점 설정 실패\" });\n    return msg;\n}\n\n// ✅ 기준점: pos.x → X축, pos.z → Z축\nconst basePos = {\n    x: Number(currentPos.pos.x) || 0,   // 좌우\n    z: Number(currentPos.pos.z) || 0,   // 위아래\n    time: currentPos.t_ms || \"undefined\"\n};\n\nflow.set(\"basePos\", basePos);\nflow.set(\"baseJustSet\", true);\n\n// 경로 초기화\nflow.set('visitedPath', []);\nflow.set('position', [0, 0]);\n\n// 리셋 상태 해제\nflow.set('forceReset', false);\nflow.set('resetCounter', 0);\nflow.set('permanentReset', false);\n\n// UI 텍스트용 메시지\nconst statusMsg = {\n    payload: `📌 센서 기준점 설정 완료:<br>\nX: ${basePos.x.toFixed(2)} m<br>\nZ: ${basePos.z.toFixed(2)} m<br>\nTime Code: ${basePos.time}<br>\n그리드 (0,0)에서 시작합니다`\n};\n\n// 좌표 리셋용 메시지\nconst coordsMsg = {\n    topic: \"coords\",\n    payload: { x: 0, y: 0, z_cell: 0 }\n};\n\nnode.status({ fill: \"green\", shape: \"dot\", text: \"XZ 기준점 설정됨\" });\n\n// 출력: [0] 좌표 초기화, [1] UI 상태메시지\nreturn [coordsMsg, statusMsg];\n",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1280,
+        "y": 4100,
+        "wires": [
+            [],
+            [
+                "e2ee6d4c9f6d2c66"
+            ]
+        ]
+    },
+    {
+        "id": "e2ee6d4c9f6d2c66",
+        "type": "ui_text",
+        "z": "a94d11a8b027a5df",
+        "group": "2f7f66c4daa9cee4",
+        "order": 9,
+        "width": 6,
+        "height": 4,
+        "name": "기준점 상태",
+        "label": "기준점 상태",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 1470,
+        "y": 4100,
+        "wires": []
+    },
+    {
+        "id": "dc1a93c9ec51b42a",
+        "type": "ui_button",
+        "z": "a94d11a8b027a5df",
+        "name": "🔄 기준점 초기화",
+        "group": "2f7f66c4daa9cee4",
+        "order": 11,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "label": "🔄 기준점 초기화",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "black",
+        "className": "",
+        "icon": "",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 1070,
+        "y": 4200,
+        "wires": [
+            [
+                "07c568a6951dbe75"
+            ]
+        ]
+    },
+    {
+        "id": "07c568a6951dbe75",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "기준점 초기화",
+        "func": "// 기준점 데이터 완전 삭제\nflow.set(\"basePos\", null);\n\n// 지나간 경로도 초기화\nflow.set('visitedPath', []);\nflow.set('position', [0, 0]);\n\n// 강제로 0,0,0 표시\nlet resetCoordsMsg = {\n    topic: \"coords\",\n    payload: {\n        x: 0,\n        y: 0,\n        z_cell: 0\n    }\n};\n\n// 기준점 상태 메시지 업데이트\nlet statusMsg = {\n    payload: \"🔄 기준점 초기화<br>모든 데이터가 리셋되었습니다.<br>⚠️ 기준점을 다시 설정해주세요.\"\n};\n\nnode.status({fill:\"yellow\",shape:\"ring\",text:\"기준점 초기화됨\"});\n\n// 리셋 카운터 설정 (초기화 후 3번의 데이터는 무시)\nflow.set('forceReset', true);\nflow.set('resetCounter', 3);\nflow.set('permanentReset', false);  // permanentReset은 사용하지 않음\n\nreturn [resetCoordsMsg, statusMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1290,
+        "y": 4200,
+        "wires": [
+            [],
+            [
+                "e2ee6d4c9f6d2c66"
+            ]
+        ]
+    },
+    {
+        "id": "48905855a5ee85c5",
+        "type": "ui_switch",
+        "z": "a94d11a8b027a5df",
+        "name": "자율주행 ON/OFF",
+        "label": "수동주행 모드",
+        "tooltip": "",
+        "group": "2f7f66c4daa9cee4",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "toggle",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "red",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "gray",
+        "animate": true,
+        "className": "",
+        "x": 160,
+        "y": 3540,
+        "wires": [
+            [
+                "9bcfc49a1e361397"
+            ]
+        ]
+    },
+    {
+        "id": "9bcfc49a1e361397",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "모드 토글 처리",
+        "func": "try {\n    let manualMode;\n\n    if (msg.payload === undefined || msg.payload === null) {\n        // 🚀 초기 실행 시 기본값: 자율주행 모드\n        manualMode = false;\n    } else {\n        manualMode = (msg.payload === true || msg.payload === 'true');\n    }\n\n    flow.set('manualDrivingMode', manualMode);\n    flow.set('pathActive', !manualMode);\n\n    let msg1 = {}; // 첫 번째 출력 (상태 텍스트)\n    let msg2 = {}; // 두 번째 출력 (조이스틱 업데이트)\n\n    if (!manualMode) {\n        // 자율주행 모드 활성화\n        flow.set('pathNeedsRecalc', true);\n        flow.set('pathActivationRequest', true);\n        node.status({ fill: 'blue', shape: 'dot', text: '자율주행 모드 ON' });\n        msg1.payload = '🪄 자율주행 모드 ON';\n    } else {\n        // 수동주행 모드 활성화\n        flow.set('pathActive', false);\n        flow.set('pathActivationRequest', false);\n        node.status({ fill: 'green', shape: 'dot', text: '수동주행 모드 ON' });\n        msg1.payload = '🕹️ 수동주행 모드 ON';\n    }\n\n    // 🟢 두 번째 출력: 조이스틱 모드 전달\n    msg2.topic = 'modeUpdate';\n    msg2.payload = manualMode;\n\n    return [msg1, msg2];\n\n} catch (error) {\n    node.error(\"토글 처리 오류: \" + error.message);\n    node.status({ fill: \"red\", shape: \"ring\", text: \"토글 오류\" });\n    msg.payload = '모드 전환 오류';\n    return [msg, null];\n}\n",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 3540,
+        "wires": [
+            [
+                "f612b6dee196f1c2"
+            ],
+            [
+                "1f1c05fa22a21033",
+                "b0060317ae7344a3"
+            ]
+        ]
+    },
+    {
+        "id": "f612b6dee196f1c2",
+        "type": "ui_text",
+        "z": "a94d11a8b027a5df",
+        "group": "2f7f66c4daa9cee4",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "name": "토글 상태 표시",
+        "label": "현재 모드",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 560,
+        "y": 3540,
+        "wires": []
+    },
+    {
+        "id": "889b431de0712f36",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "세기 저장",
+        "func": "// =====================================\n// 💨 세기 표시 로직 (OFF 시 0% 리셋)\n// =====================================\n\n// 현재 모드 가져오기\nconst manualMode = flow.get(\"manualDrivingMode\");\n\n// 🟣 모드 변경 신호일 경우\nif (msg.topic === \"modeUpdate\") {\n    if (!manualMode) {\n        // 🚫 자율모드일 때 → 세기 0으로 리셋\n        flow.set(\"manual_speed\", 0);\n        msg.payload = \"🚫\";\n    } else {\n        // 💨 수동모드일 때 → 0%로 초기화\n        flow.set(\"manual_speed\", 0);\n        msg.payload = \"💨 0%\";\n    }\n    return msg;\n}\n\n// 🟢 일반 슬라이더 입력일 경우\nif (typeof msg.payload === \"number\") {\n    flow.set(\"manual_speed\", msg.payload);\n    msg.payload = `💨 ${msg.payload}%`;\n    return msg;\n}\n\n// 그 외는 무시\nreturn null;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 3620,
+        "wires": [
+            [
+                "9ed589a721e72d0a",
+                "28b36a19e2e51825"
+            ]
+        ]
+    },
+    {
+        "id": "28b36a19e2e51825",
+        "type": "ui_text",
+        "z": "a94d11a8b027a5df",
+        "group": "2f7f66c4daa9cee4",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "name": "세기 표시",
+        "label": "현재 모터 출력:",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 900,
+        "y": 3700,
+        "wires": []
+    },
+    {
+        "id": "fd08a237b104c3da",
+        "type": "inject",
+        "z": "a94d11a8b027a5df",
+        "name": "모드 리셋",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 3480,
+        "wires": [
+            [
+                "9bcfc49a1e361397"
+            ]
+        ]
+    },
+    {
+        "id": "tcp_out",
+        "type": "tcp out",
+        "z": "a94d11a8b027a5df",
+        "name": "Send to ESP32",
+        "host": "192.168.137.17",
+        "port": "3333",
+        "beserver": "reply",
+        "base64": false,
+        "end": false,
+        "tls": "",
+        "x": 1480,
+        "y": 3540,
+        "wires": []
+    },
+    {
+        "id": "1f1c05fa22a21033",
+        "type": "ui_template",
+        "z": "a94d11a8b027a5df",
+        "group": "2f7f66c4daa9cee4",
+        "name": "조이스틱 템플릿",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "format": "<!-- ✅ 모드 연동형 커스텀 조이스틱 -->\n<div id=\"joystick\" style=\"width:200px;height:200px;margin:auto;opacity:0.4;pointer-events:none;\"></div>\n<p id=\"joyinfo\" style=\"text-align:center;color:#666;\">X:0, Y:0</p>\n\n<script src=\"https://cdn.jsdelivr.net/npm/nipplejs@0.9.0/dist/nipplejs.min.js\"></script>\n\n<script>\n  (function(scope) {\n  let joy;\n  let ready = false;\n  let lastSend = 0;\n  const SEND_INTERVAL = 20;\n\n  // 🟢 조이스틱 초기화\n  function initJoystick() {\n    if (ready) return;\n    ready = true;\n\n    joy = nipplejs.create({\n      zone: document.getElementById('joystick'),\n      mode: 'static',\n      position: { left: '50%', top: '50%' },\n      color: '#007BFF',\n      size: 150\n    });\n\n    joy.on('move', (evt, data) => {\n      if (!data.vector) return;\n      const now = Date.now();\n      if (now - lastSend < SEND_INTERVAL) return;\n      lastSend = now;\n\n      const x = Number(data.vector.x.toFixed(2));\n      const y = Number((-data.vector.y).toFixed(2));\n      document.getElementById('joyinfo').textContent = `X:${x}, Y:${y}`;\n      scope.send({ payload: { x, y } });\n    });\n\n    joy.on('end', () => {\n      document.getElementById('joyinfo').textContent = 'X:0, Y:0';\n      scope.send({ payload: { x: 0, y: 0 } });\n    });\n  }\n\n  // 🟣 Node-RED에서 모드 변경 이벤트 수신\n  scope.$watch('msg', function(msg) {\n    if (!msg || msg.topic !== 'modeUpdate') return;\n\n    const manualMode = msg.payload === true;\n    const joystickDiv = document.getElementById('joystick');\n\n    if (manualMode) {\n      // ✅ 수동 모드일 때 활성화\n      joystickDiv.style.opacity = 1.0;\n      joystickDiv.style.pointerEvents = 'auto';\n      document.getElementById('joyinfo').textContent = '🕹️ 조이스틱 활성화';\n    } else {\n      // 🚫 자율주행 모드일 때 비활성화\n      joystickDiv.style.opacity = 0.4;\n      joystickDiv.style.pointerEvents = 'none';\n      document.getElementById('joyinfo').textContent = '🚫 조이스틱 비활성화';\n    }\n  });\n\n  // 초기화 실행\n  setTimeout(initJoystick, 800);\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 760,
+        "y": 3460,
+        "wires": [
+            [
+                "0fad29a9be9b5048"
+            ]
+        ]
+    },
+    {
+        "id": "0fad29a9be9b5048",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "수동 주행 로직",
+        "func": "// 🎮 조이스틱 입력 (-1 ~ +1)\nlet x = msg.payload.x || 0;\nlet y = msg.payload.y || 0;\n\n// 🔹 Servo1 (조향)\n/*let servo1 = 15 + (x * 30);\nservo1 = Math.max(0, Math.min(45, servo1));\nif (Math.abs(y) < 0.05) servo1 = 15;*/\n\n// 🔹 Servo1 (조향)\nlet servo1 = 45 - (x * 45);\nservo1 = Math.max(0, Math.min(90, servo1));\n\n// 🔹 Servo2 (전후진)\nlet servo2 = 45 - (y * 45);\nservo2 = Math.max(0, Math.min(90, servo2));\n\n// 🔹 전후진 방향 판단\nlet motion = 0; // 0=정지\nif (servo2 < 43) motion = -1;\nelse if (servo2 > 47) motion = 1;\n\n// ✅ 전송할 JSON 문자열 3개 생성\nlet json1 = JSON.stringify({ cmd: \"servo\", id: 1, angle: Math.round(servo1) }) + \"\\n\";\nlet json2 = JSON.stringify({ cmd: \"servo\", id: 2, angle: Math.round(servo2) }) + \"\\n\";\nlet json3 = JSON.stringify({ cmd: \"dir\", value: motion }) + \"\\n\";\n\n// ✅ Node-RED TCP 송신 순서 제어\nnode.send({ payload: String(json1) });\nsetTimeout(() => {\n    node.send({ payload: String(json2) });\n    setTimeout(() => {\n        node.send({ payload: String(json3) });\n    }, 100);\n}, 100);\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 3460,
+        "wires": [
+            [
+                "1e6a83da0626a538",
+                "tcp_out"
+            ]
+        ]
+    },
+    {
+        "id": "1e6a83da0626a538",
+        "type": "debug",
+        "z": "a94d11a8b027a5df",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1180,
+        "y": 3440,
+        "wires": []
+    },
+    {
+        "id": "f6937202ee9eb7da",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "기준점 start 신호 생성",
+        "func": "// Node-RED → ESP32 기준점 설정 신호\nmsg.payload = \"RESET_TIME\\n\";   // ✅ ESP32 코드에서 이 문자열을 인식함\n\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"⏱️ 기준점 설정 신호 전송됨\" });\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 3560,
+        "wires": [
+            [
+                "tcp_out"
+            ]
+        ]
+    },
+    {
+        "id": "7007989580227edf",
+        "type": "tcp in",
+        "z": "a94d11a8b027a5df",
+        "name": "",
+        "server": "client",
+        "host": "192.168.137.225",
+        "port": "3333",
+        "datamode": "stream",
+        "datatype": "utf8",
+        "newline": "\\n",
+        "topic": "",
+        "trim": true,
+        "base64": false,
+        "tls": "",
+        "x": 190,
+        "y": 3360,
+        "wires": [
+            [
+                "85dc98f278251eb9"
+            ]
+        ]
+    },
+    {
+        "id": "9ed589a721e72d0a",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "ESC 명령 전송",
+        "func": "// =====================================\n// 🟢 ESC 명령을 ESP32로 전송\n// =====================================\n\n// 현재 세기 값 가져오기\nlet power = flow.get(\"manual_speed\") || 0;\n\n// ESC 제어 명령 JSON 구성\nmsg.payload = JSON.stringify({\n    cmd: \"esc\",\n    power: power\n})+ \"\\n\";\n\n// 로그 확인용\nnode.status({fill:\"green\",shape:\"dot\",text:`ESC ${power}%`});\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 900,
+        "y": 3620,
+        "wires": [
+            [
+                "f9b8ae4dcceab72d",
+                "tcp_out"
+            ]
+        ]
+    },
+    {
+        "id": "407abc1364b5e2af",
+        "type": "function",
+        "z": "a94d11a8b027a5df",
+        "name": "통합 센서 판단",
+        "func": "// LiDAR 센서 처리\nlet lidarValue = msg.payload.lidar;\nlet lidarStatus = {\n    color: \"green\",\n    icon: \"✅\",\n    message: \"정상 주행 중...\"\n};\n\nif (lidarValue === null || lidarValue === 0) {\n    lidarStatus.color = \"orange\";\n    lidarStatus.icon = \"❌\";\n    lidarStatus.message = \"0값 오류\";\n} else if (lidarValue <= 50) {\n    lidarStatus.color = \"red\";\n    lidarStatus.icon = \"⚠️\";\n    lidarStatus.message = \"장애물 감지!\";\n} else {\n    lidarStatus.color = \"green\";\n    lidarStatus.icon = \"✅\";\n    lidarStatus.message = \"정상 주행 중...\";\n}\n\n// IR 센서 처리\nconst ir = Number(msg.payload.ir);\nlet irStatus = {\n    color: \"green\",\n    icon: \"✅\",\n    message: \"정상 주행 중...\"\n};\n\n// 문자열로 변환해서 7.058으로 시작하면 추락 판단\nconst irStr = String(msg.payload.ir || \"\");\n\nif (irStr.startsWith(\"7.058\")) {\n    irStatus.color = \"red\";\n    irStatus.icon = \"🚨\";\n    irStatus.message = \"추락 감지!\";\n} else {\n    irStatus.color = \"green\";\n    irStatus.icon = \"✅\";\n    irStatus.message = \"정상 주행 중...\";\n}\n\n// 타임스탬프\nconst timestamp = new Date().toLocaleTimeString('ko-KR', { \n    hour: '2-digit', \n    minute: '2-digit', \n    second: '2-digit' \n});\n\n// 통합 페이로드\nmsg.payload = {\n    lidar: {\n        value: lidarValue,\n        status: lidarStatus.message,\n        color: lidarStatus.color,\n        icon: lidarStatus.icon\n    },\n    ir: {\n        value: ir,\n        status: irStatus.message,\n        color: irStatus.color,\n        icon: irStatus.icon\n    },\n    timestamp: timestamp\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1020,
+        "y": 3320,
+        "wires": [
+            [
+                "e1e72a5b10b08dcf"
+            ]
+        ]
+    },
+    {
+        "id": "e1e72a5b10b08dcf",
+        "type": "ui_template",
+        "z": "a94d11a8b027a5df",
+        "group": "6c94ddf94c6c9cce",
+        "name": "통합 센서 모니터",
+        "order": 4,
+        "width": 6,
+        "height": 11,
+        "format": "<style>\n.sensor-box {\n    padding: 20px;\n    border-radius: 12px;\n    text-align: center;\n    transition: all 0.3s ease;\n    box-shadow: 0 4px 8px rgba(0,0,0,0.15);\n    position: relative;\n    overflow: hidden;\n    margin-bottom: 15px;\n}\n\n/* LiDAR 스타일 */\n.lidar-normal {\n    background: linear-gradient(135deg, #4caf50 0%, #81c784 100%);\n    color: white;\n    border: 3px solid #66bb6a;\n}\n\n.lidar-warning {\n    background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);\n    color: white;\n    border: 3px solid #ffa726;\n    animation: pulse 1s infinite;\n}\n\n.lidar-error {\n    background: linear-gradient(135deg, #f44336 0%, #e57373 100%);\n    color: white;\n    border: 3px solid #ef5350;\n    animation: shake 0.5s infinite;\n}\n\n/* IR 스타일 */\n.ir-normal {\n    background: linear-gradient(135deg, #4caf50 0%, #81c784 100%);\n    color: white;\n    border: 3px solid #66bb6a;\n}\n\n.ir-crash {\n    background: linear-gradient(135deg, #b71c1c 0%, #c62828 100%);\n    color: white;\n    border: 5px solid #d32f2f;\n    animation: crash-flash 0.4s infinite, intense-shake 0.3s infinite;\n}\n\n/* 추락 배경 효과 */\n.ir-crash::before {\n    content: '';\n    position: absolute;\n    top: 0;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    background: repeating-linear-gradient(\n        -45deg,\n        transparent,\n        transparent 10px,\n        rgba(0, 0, 0, 0.2) 10px,\n        rgba(0, 0, 0, 0.2) 20px\n    );\n    animation: stripes-scroll 1s linear infinite;\n    pointer-events: none;\n    z-index: 0;\n}\n\n/* 애니메이션 */\n@keyframes pulse {\n    0%, 100% { transform: scale(1); }\n    50% { transform: scale(1.02); }\n}\n\n@keyframes shake {\n    0%, 100% { transform: translateX(0); }\n    25% { transform: translateX(-5px); }\n    75% { transform: translateX(5px); }\n}\n\n@keyframes crash-flash {\n    0%, 100% { \n        background: linear-gradient(135deg, #b71c1c 0%, #c62828 100%);\n        box-shadow: 0 6px 12px rgba(183, 28, 28, 0.5);\n    }\n    50% { \n        background: linear-gradient(135deg, #880e4f 0%, #b71c1c 100%);\n        box-shadow: 0 10px 20px rgba(183, 28, 28, 0.8);\n    }\n}\n\n@keyframes intense-shake {\n    0%, 100% { transform: translate(0, 0) rotate(0deg); }\n    10% { transform: translate(-8px, 2px) rotate(-2deg); }\n    20% { transform: translate(8px, -2px) rotate(2deg); }\n    30% { transform: translate(-8px, -2px) rotate(-1deg); }\n    40% { transform: translate(8px, 2px) rotate(1deg); }\n    50% { transform: translate(-6px, -2px) rotate(-2deg); }\n    60% { transform: translate(6px, 2px) rotate(2deg); }\n    70% { transform: translate(-4px, 0px) rotate(-1deg); }\n    80% { transform: translate(4px, 0px) rotate(1deg); }\n    90% { transform: translate(-2px, -2px) rotate(-1deg); }\n}\n\n@keyframes stripes-scroll {\n    0% { transform: translateX(0); }\n    100% { transform: translateX(20px); }\n}\n\n/* 센서 타이틀 */\n.sensor-title {\n    font-size: 16px;\n    font-weight: bold;\n    margin-bottom: 10px;\n    opacity: 0.9;\n    text-transform: uppercase;\n    letter-spacing: 1px;\n    position: relative;\n    z-index: 1;\n}\n\n/* 아이콘 */\n.sensor-icon {\n    font-size: 48px;\n    margin: 10px 0;\n    position: relative;\n    z-index: 1;\n}\n\n.ir-crash .sensor-icon {\n    animation: explode-spin 0.6s linear infinite;\n    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));\n}\n\n@keyframes explode-spin {\n    0% { transform: rotate(0deg) scale(1); }\n    50% { transform: rotate(180deg) scale(1.3); }\n    100% { transform: rotate(360deg) scale(1); }\n}\n\n/* 메시지 */\n.sensor-message {\n    font-size: 22px;\n    font-weight: bold;\n    margin: 10px 0;\n    position: relative;\n    z-index: 1;\n}\n\n.ir-crash .sensor-message {\n    animation: text-blink 0.5s infinite;\n    font-size: 26px;\n}\n\n@keyframes text-blink {\n    0%, 100% { opacity: 1; transform: scale(1); }\n    50% { opacity: 0.7; transform: scale(1.08); }\n}\n\n/* 센서 값 */\n.sensor-value {\n    font-size: 16px;\n    margin: 10px 0;\n    padding: 8px;\n    background: rgba(255, 255, 255, 0.2);\n    border-radius: 6px;\n    position: relative;\n    z-index: 1;\n}\n\n/* 경고 문구 */\n.warning-text {\n    margin-top: 10px;\n    padding: 8px;\n    background: rgba(0, 0, 0, 0.3);\n    border-radius: 6px;\n    font-size: 14px;\n    font-weight: bold;\n    position: relative;\n    z-index: 1;\n    animation: warning-pulse 0.6s infinite;\n}\n\n@keyframes warning-pulse {\n    0%, 100% { background: rgba(0, 0, 0, 0.3); }\n    50% { background: rgba(0, 0, 0, 0.5); }\n}\n\n/* 타임스탬프 */\n.unified-timestamp {\n    text-align: center;\n    font-size: 12px;\n    opacity: 0.7;\n    margin-top: 10px;\n}\n</style>\n\n<div>\n  <!-- LiDAR 센서 -->\n  <div class=\"sensor-box\"\n       ng-class=\"{\n         'lidar-normal': msg.payload.lidar.color === 'green',\n         'lidar-warning': msg.payload.lidar.color === 'orange',\n         'lidar-error': msg.payload.lidar.color === 'red'\n       }\">\n    \n    <div class=\"sensor-title\">📡 LiDAR 센서</div>\n    \n    <div class=\"sensor-icon\">{{msg.payload.lidar.icon}}</div>\n    \n    <div class=\"sensor-message\">{{msg.payload.lidar.status}}</div>\n    \n    <div class=\"sensor-value\">\n      <strong>거리:</strong>\n      <span ng-if=\"msg.payload.lidar.value !== null && msg.payload.lidar.value !== 0\">\n        {{msg.payload.lidar.value}} cm\n      </span>\n      <span ng-if=\"msg.payload.lidar.value === 0 || msg.payload.lidar.value === null\">\n        데이터 없음\n      </span>\n    </div>\n    \n  </div>\n  \n  <!-- IR 센서 -->\n  <div class=\"sensor-box\"\n       ng-class=\"{\n         'ir-normal': msg.payload.ir.color === 'green',\n         'ir-crash': msg.payload.ir.color === 'red'\n       }\">\n    \n    <div class=\"sensor-title\">🔴 IR 추락 센서</div>\n    \n    <div class=\"sensor-icon\">{{msg.payload.ir.icon}}</div>\n    \n    <div class=\"sensor-message\">{{msg.payload.ir.status}}</div>\n    \n    <div class=\"sensor-value\">\n      <strong>센서 값:</strong>\n      <span ng-if=\"msg.payload.ir.value !== null && msg.payload.ir.value !== undefined\">\n        {{msg.payload.ir.value}}\n      </span>\n      <span ng-if=\"msg.payload.ir.value === null || msg.payload.ir.value === undefined\">\n        데이터 없음\n      </span>\n    </div>\n    \n  </div>\n  \n  <div class=\"unified-timestamp\">\n    최종 업데이트: {{msg.payload.timestamp}}\n  </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1240,
+        "y": 3320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f9b8ae4dcceab72d",
+        "type": "debug",
+        "z": "a94d11a8b027a5df",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 3680,
+        "wires": []
+    },
+    {
+        "id": "b0060317ae7344a3",
+        "type": "ui_template",
+        "z": "a94d11a8b027a5df",
+        "group": "2f7f66c4daa9cee4",
+        "name": "세기 슬라이더",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"display: flex; justify-content: center; align-items: center; flex-direction: column; width: 100%;\">\n  <input type=\"range\" id=\"powerRange\" min=\"0\" max=\"100\" step=\"5\" value=\"0\"\n         style=\"width: 300px; height: 22px; margin-top: 5px;\">\n</div>\n\n<style>\n  input[type=range]::-webkit-slider-thumb {\n    width: 26px;\n    height: 26px;\n  }\n  input[type=range]::-moz-range-thumb {\n    width: 26px;\n    height: 26px;\n  }\n</style>\n\n<script>\n(function(scope) {\n  const slider = document.getElementById('powerRange');\n\n  // 슬라이더 움직임 → Node-RED로 전송\n  slider.addEventListener('input', function() {\n    const value = Number(slider.value);\n    scope.send({ topic: 'manual_speed', payload: value });\n  });\n\n  // 🟣 Node-RED에서 모드 변경 이벤트 수신\n  scope.$watch('msg', function(msg) {\n    if (!msg || msg.topic !== 'modeUpdate') return;\n\n    const manualMode = msg.payload === true;\n\n    if (manualMode) {\n      // ✅ 수동 모드 ON\n      slider.disabled = false;\n      slider.style.opacity = 1.0;\n      slider.value = 0;  // 켜질 때 0으로 초기화\n    } else {\n      // 🚫 자율 모드 OFF\n      slider.disabled = true;\n      slider.style.opacity = 0.4;\n      slider.value = 0;  // 🔁 OFF 시에도 막대 위치 0으로 되돌림\n    }\n  });\n})(scope);\n</script>\n",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 530,
+        "y": 3620,
+        "wires": [
+            [
+                "889b431de0712f36"
+            ]
+        ]
+    },
+    {
+        "id": "e93840b8da4bd000",
+        "type": "ui_group",
+        "name": "감지 보고",
+        "tab": "a5d57255dd8416b4",
+        "order": 4,
+        "disp": true,
+        "width": "15",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "683398691e2ef563",
+        "type": "ui_group",
+        "name": "GRID MAP",
+        "tab": "a5d57255dd8416b4",
+        "order": 2,
+        "disp": true,
+        "width": "15",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2f7f66c4daa9cee4",
+        "type": "ui_group",
+        "name": "수동 조종",
+        "tab": "a5d57255dd8416b4",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "6c94ddf94c6c9cce",
+        "type": "ui_group",
+        "name": "센서 모니터",
+        "tab": "a5d57255dd8416b4",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "a5d57255dd8416b4",
+        "type": "ui_tab",
+        "name": "실험",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    }
+]

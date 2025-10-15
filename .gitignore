@@ -1,0 +1,14 @@
+# Node-RED 민감/런타임
+flows_*_cred.json
+*cred.json
+.config.runtime.json
+secrets.json
+.settings.js
+.context/
+node_modules/
+
+# OS/IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
